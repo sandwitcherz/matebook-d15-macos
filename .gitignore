@@ -1,0 +1,9 @@
+# Produits par les scripts. EFI contient votre numero de serie : ne jamais publier.
+EFI/
+EFI-en-cours/
+EFI-*/
+telechargements/
+__pycache__/
+*.dmg
+*.pkg
+.DS_Store

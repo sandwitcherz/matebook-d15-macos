@@ -1,0 +1,54 @@
+# Dépannage
+
+Ce qui a bloqué pendant la mise au point, et la solution déjà intégrée.
+
+| Blocage | Cause | Solution intégrée |
+|---|---|---|
+| Arrêt sur les lignes VoodooI2C | Adressage PCI | `npci=0x3000` dans les boot-args |
+| Arrêt sur XHC1 | Contrôleur USB Ryzen | `GenericUSBXHCI` (version RyzenXHCIFix) |
+| Écran figé, WindowServer qui plante | NootedRed officiel instable sous Tahoe | Version pour Tahoe, `-NRedDisplayFix` |
+| Récupération Monterey qui plante | NootedRed chargé trop tôt | `MinKernel` 23.0.0 |
+| Pas de son | Le pilote ne prenait pas la carte | `SimpleHDA` seul avec `-shdavd`, sans AppleALC |
+| Wi-Fi chargé mais absent | Le pilote demande l'interruption classique, refusée ici | Correctif de 16 octets, voir plus bas |
+| App Store : compte réservé à une entreprise | Numéro de série d'un vrai Mac | Vérification demandée par `construire.py` |
+| App Store : « impossible de communiquer avec le serveur » | Pas d'interface `en0` | `reparer-en0.sh` et réglage `built-in` |
+
+## Le correctif Wi-Fi
+
+AirPort-RTW 1.3.1 crée son interruption avec l'index 0. Sur ce PC, c'est l'interruption classique (`io-apic-1`), et la création échoue :
+
+```
+AirPortRTW: failed to create interrupt event source
+```
+
+L'index 1 correspond à l'interruption MSI, celle qu'utilisent les autres composants du portable. Dans `AirPortRTW::setupInterrupt`, le correctif revient à :
+
+```cpp
+// avant
+IOInterruptEventSource::interruptEventSource(this, handler, _pciDev, 0);
+// après
+IOInterruptEventSource::interruptEventSource(this, handler, _pciDev, 1);
+```
+
+`construire.py` l'applique au fichier publié par l'auteur, à condition que ce soit exactement la version 1.3.1.
+
+## Le Mac ne démarre plus
+
+1. Démarrez sur la clé (**F12**) et choisissez votre disque dans le menu OpenCore.
+2. Si macOS s'ouvre, relancez `bash scripts/mac/installer-efi.sh` pour remettre l'EFI de la clé.
+3. Sinon, photographiez les dernières lignes affichées. Sans l'option `--logo`, elles indiquent où ça bloque.
+
+L'entrée **Reset NVRAM** du menu OpenCore (touche Espace) aide parfois après un changement de configuration.
+
+## Recopier l'écran sur un PC
+
+[Sunshine](https://github.com/LizardByte/Sunshine) sur le Mac et [Moonlight](https://moonlight-stream.org) sur le PC fonctionnent, en Ethernet de préférence. La puce graphique ne compresse pas la vidéo : mettez ceci dans `~/.config/sunshine/sunshine.conf`, puis relancez Sunshine.
+
+```
+encoder = software
+sw_preset = ultrafast
+sw_tune = zerolatency
+min_threads = 4
+```
+
+Si Safari redemande le mot de passe en boucle, `bash scripts/mac/associer-moonlight.sh` fait l'association dans le Terminal.

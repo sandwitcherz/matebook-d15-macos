@@ -19,7 +19,7 @@ Le dépôt ne contient **aucun programme tiers** : `construire.py` télécharge 
 | App Store | | OK |
 | Compression vidéo matérielle | | Non : les logiciels utilisent le processeur |
 | iMessage | | Non fonctionnel lors des essais (refus d'Apple, code 6009) |
-| Mise en veille | | Pas revérifiée avec la configuration finale |
+| Mise en veille | | OK |
 | Lecteur d'empreintes | Goodix | Non, aucun pilote connu |
 
 > **État du dépôt : première version.** L'EFI produit est identique à celui qui tourne sur le PC testé. En revanche, le créateur de clé Windows et `installer-efi.sh` n'ont été essayés qu'en simulation, et personne n'a encore refait l'installation complète avec ce dépôt. Sauvegardez tout avant.
@@ -84,7 +84,7 @@ L'ancien EFI du disque est gardé à côté. Gardez la clé : c'est votre secour
 - **Mises à jour :** coupez l'installation automatique de macOS. Une mise à jour peut casser l'affichage ou le Wi-Fi.
 - **Contrôle :** `bash scripts/mac/verifier.sh`
 
-Quand tout marche, vous pouvez refaire l'EFI avec `--logo` pour voir la pomme au lieu du texte. Reprenez **les mêmes** `--serie` et `--mlb`, notés dans `EFI/OC/config.plist`, et renommez d'abord l'ancien dossier (`EFI-ancien`, par exemple).
+Quand tout marche, vous pouvez refaire l'EFI avec `--logo` pour voir la pomme au lieu du texte (testé sur ce PC). Reprenez **les mêmes** `--serie` et `--mlb`, notés dans `EFI/OC/config.plist`, et renommez d'abord l'ancien dossier (`EFI-ancien`, par exemple).
 
 ## Options de construire.py
 

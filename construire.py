@@ -120,7 +120,7 @@ def main():
     a.add_argument("--mac", help="adresse MAC de la carte Wi-Fi du PC, ex. 4C:EB:BD:00:00:00 (conseille)")
     a.add_argument("--logo", action="store_true", help="demarrer avec la pomme, sans les lignes de texte (a garder pour la fin)")
     a.add_argument("--sans-wifi", action="store_true", help="ne pas installer le Wi-Fi Realtek (macOS garde plus de protections)")
-    a.add_argument("--sans-bluetooth", action="store_true")
+    a.add_argument("--bluetooth", action="store_true", help="ajouter le Bluetooth Realtek (ATTENTION : il effondre le debit du Wi-Fi interne)")
     a.add_argument("--coeurs", type=int, default=4, help="coeurs physiques du processeur (4 pour le Ryzen 5 3500U)")
     a.add_argument("--carte-usb", type=Path, help="UTBMap.kext fait sur VOTRE PC, si ce n'est pas un Boh-WAQ9R")
     a.add_argument("--serie", help="reutiliser un numero de serie deja verifie (avec --mlb)")
@@ -144,6 +144,8 @@ def main():
     sortie = ICI / "EFI"
     if sortie.exists():
         arret("un dossier EFI existe deja ici : renommez-le ou effacez-le d'abord")
+    if o.bluetooth and not o.sans_wifi:
+        print("ATTENTION : avec --bluetooth, le Wi-Fi interne devient tres lent (voir docs/depannage.md).\n")
     c = json.loads((ICI / "composants.json").read_text(encoding="utf-8"))
     travail = ICI / "EFI-en-cours"
     shutil.rmtree(travail, ignore_errors=True)
@@ -173,7 +175,7 @@ def main():
         arret("ressources graphiques inattendues, relancez")
 
     print("2/5  Pilotes (kexts)")
-    exclus = ({"wifi"} if o.sans_wifi else set()) | ({"bluetooth"} if o.sans_bluetooth else set())
+    exclus = ({"wifi"} if o.sans_wifi else set()) | (set() if o.bluetooth else {"bluetooth"})
     for k in c["kexts"]:
         if k.get("groupe") in exclus:
             continue
@@ -207,7 +209,7 @@ def main():
     g = conf["PlatformInfo"]["Generic"]
     g["SystemSerialNumber"], g["MLB"] = identite(outil(zoc, "macserial"), g["SystemProductName"], o.serie, o.mlb)
     g["SystemUUID"], g["ROM"] = str(uuid.uuid4()).upper(), rom
-    retires = (WIFI if o.sans_wifi else []) + (BLUETOOTH if o.sans_bluetooth else [])
+    retires = (WIFI if o.sans_wifi else []) + ([] if o.bluetooth else BLUETOOTH)
     conf["Kernel"]["Add"] = [k for k in conf["Kernel"]["Add"] if k["BundlePath"] not in retires]
     if o.sans_wifi:
         conf["Kernel"]["Block"] = [b for b in conf["Kernel"]["Block"] if b["Identifier"] != "com.apple.iokit.IOSkywalkFamily"]

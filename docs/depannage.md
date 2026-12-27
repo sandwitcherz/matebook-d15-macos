@@ -13,6 +13,20 @@ Ce qui a bloqué pendant la mise au point, et la solution déjà intégrée.
 | App Store : compte réservé à une entreprise | Numéro de série d'un vrai Mac | Vérification demandée par `construire.py` |
 | App Store : « impossible de communiquer avec le serveur » | Pas d'interface `en0` | `reparer-en0.sh` et réglage `built-in` |
 
+## Wi-Fi très lent avec le Bluetooth
+
+Sur le PC testé, au même endroit, près de la box :
+
+| | Avec `--bluetooth` | Sans |
+|---|---|---|
+| Signal | -66 à -70 dBm | -35 à -37 dBm |
+| Vitesse radio | 6 à 175 Mbit/s | 867 Mbit/s |
+| Débit internet | 0,4 à 34 Mbit/s | 129 à 302 Mbit/s |
+
+Couper le Bluetooth dans les réglages ne suffit pas : il faut que `RealtekBluetoothFirmware` et `BlueToolFixup` ne soient pas chargés, puis **éteindre** le PC (un simple redémarrage peut ne pas remettre la carte à zéro).
+
+Cause probable, non démontrée : les deux fonctions partagent les antennes de la même carte, et les pilotes macOS ne gèrent pas encore bien ce partage. L'essai a retiré les deux pilotes ensemble, sans départager lequel est en cause.
+
 ## Le correctif Wi-Fi
 
 AirPort-RTW 1.3.1 crée son interruption avec l'index 0. Sur ce PC, c'est l'interruption classique (`io-apic-1`), et la création échoue :

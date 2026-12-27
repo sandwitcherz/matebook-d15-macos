@@ -13,8 +13,8 @@ Le dépôt ne contient **aucun programme tiers** : `construire.py` télécharge 
 | Processeur | AMD Ryzen 5 3500U | OK |
 | Affichage | Radeon Vega 8, 1920 x 1080 | OK, accéléré (pilote non officiel) |
 | Son | Realtek ALC256 | OK, haut-parleurs à choisir une fois |
-| Wi-Fi | Realtek RTL8822CE | OK, avec le correctif de ce dépôt |
-| Bluetooth | Realtek (USB 1358:C123) | S'allume, association d'appareils à confirmer |
+| Wi-Fi | Realtek RTL8822CE | OK, avec le correctif de ce dépôt : 130 à 300 Mbit/s mesurés près de la box |
+| Bluetooth | Realtek (USB 1358:C123) | **Désactivé par défaut** : il s'allume, mais effondre le Wi-Fi ([détails](docs/depannage.md#wi-fi-très-lent-avec-le-bluetooth)) |
 | Batterie, webcam | | Reconnues |
 | App Store | | OK |
 | Compression vidéo matérielle | | Non : les logiciels utilisent le processeur |
@@ -93,7 +93,7 @@ Quand tout marche, vous pouvez refaire l'EFI avec `--logo` pour voir la pomme au
 | `--mac` | Adresse MAC de la carte Wi-Fi |
 | `--logo` | Pomme au démarrage, sans texte |
 | `--sans-wifi` | Sans le Wi-Fi Realtek ni les composants qui baissent la sécurité pour lui |
-| `--sans-bluetooth` | Sans le Bluetooth Realtek |
+| `--bluetooth` | Ajoute le Bluetooth Realtek. À réserver à un usage en Ethernet : le Wi-Fi interne devient très lent |
 | `--coeurs N` | Nombre de cœurs physiques |
 | `--carte-usb` | `UTBMap.kext` fait sur votre PC |
 | `--serie` et `--mlb` | Reprendre une identité déjà vérifiée |

@@ -2,7 +2,7 @@
 
 Tout ce qu'il faut pour refaire l'installation de macOS 26 sur ce portable AMD, sans rechercher chaque réglage.
 
-Le dépôt ne contient **aucun programme tiers** : `construire.py` télécharge chaque composant chez son auteur, vérifie son empreinte, puis fabrique un EFI avec une identité propre à **votre** machine.
+`construire.py` télécharge chaque composant chez son auteur, vérifie son empreinte, puis fabrique un EFI avec une identité propre à **votre** machine. Seul le correctif de la webcam est fourni compilé, avec [son code source](webcam/).
 
 > **À lire avant.** La licence de macOS ne l'autorise que sur les ordinateurs Apple. Certaines protections de macOS sont réduites pour que l'affichage et le Wi-Fi fonctionnent (voir [Sécurité](#sécurité)). N'y mettez pas de données sensibles sans sauvegarde.
 
@@ -15,7 +15,8 @@ Le dépôt ne contient **aucun programme tiers** : `construire.py` télécharge 
 | Son | Realtek ALC256 | OK, haut-parleurs à choisir une fois |
 | Wi-Fi | Realtek RTL8822CE | OK, avec le correctif de ce dépôt : 130 à 300 Mbit/s mesurés près de la box |
 | Bluetooth | Realtek (USB 1358:C123) | **Désactivé par défaut** : il s'allume, mais effondre le Wi-Fi ([détails](docs/depannage.md#wi-fi-très-lent-avec-le-bluetooth)) |
-| Batterie, webcam | | Reconnues |
+| Webcam | ov9734 (USB 13D3:56F9) | OK, avec le correctif de ce dépôt ([détails](docs/depannage.md#webcam-détectée-mais-sans-image)). Elle est **sous la touche caméra**, entre F6 et F7 |
+| Batterie | | Reconnue |
 | App Store | | OK |
 | Compression vidéo matérielle | | Non : les logiciels utilisent le processeur |
 | iMessage | | Non fonctionnel lors des essais (refus d'Apple, code 6009) |
@@ -82,6 +83,7 @@ L'ancien EFI du disque est gardé à côté. Gardez la clé : c'est votre secour
 - **Clavier :** Réglages > Clavier > Méthodes de saisie > ajoutez **Français – PC**.
 - **App Store :** si la connexion échoue, lancez `bash scripts/mac/reparer-en0.sh`, adaptateur Ethernet débranché, puis redémarrez.
 - **Mises à jour :** coupez l'installation automatique de macOS. Une mise à jour peut casser l'affichage ou le Wi-Fi.
+- **Webcam :** appuyez sur la touche caméra du clavier pour la faire sortir, puis essayez Photo Booth.
 - **Contrôle :** `bash scripts/mac/verifier.sh`
 
 Quand tout marche, vous pouvez refaire l'EFI avec `--logo` pour voir la pomme au lieu du texte (testé sur ce PC). Reprenez **les mêmes** `--serie` et `--mlb`, notés dans `EFI/OC/config.plist`, et renommez d'abord l'ancien dossier (`EFI-ancien`, par exemple).
@@ -94,6 +96,7 @@ Quand tout marche, vous pouvez refaire l'EFI avec `--logo` pour voir la pomme au
 | `--logo` | Pomme au démarrage, sans texte |
 | `--sans-wifi` | Sans le Wi-Fi Realtek ni les composants qui baissent la sécurité pour lui |
 | `--bluetooth` | Ajoute le Bluetooth Realtek. À réserver à un usage en Ethernet : le Wi-Fi interne devient très lent |
+| `--sans-webcam` | Sans le correctif de la webcam |
 | `--coeurs N` | Nombre de cœurs physiques |
 | `--carte-usb` | `UTBMap.kext` fait sur votre PC |
 | `--serie` et `--mlb` | Reprendre une identité déjà vérifiée |
@@ -103,6 +106,7 @@ Quand tout marche, vous pouvez refaire l'EFI avec `--logo` pour voir la pomme au
 - **SIP est partiellement désactivé** et SecureBootModel est sur `Disabled`.
 - **Le Wi-Fi** a besoin d'AMFIPass et d'anciens composants réseau d'Apple, qui ne reçoivent plus de correctifs. `--sans-wifi` les évite.
 - **L'affichage** repose sur une version non officielle de NootedRed, faite pour Tahoe.
+- **La webcam** passe par une petite extension noyau faite pour ce dépôt, testée sur un seul PC. `--sans-webcam` l'évite.
 - **FileVault** n'a pas été testé : laissez-le désactivé.
 - **Ne publiez jamais votre dossier `EFI`** : il contient votre numéro de série. Il est déjà exclu par `.gitignore`.
 
@@ -112,4 +116,4 @@ Voir [docs/depannage.md](docs/depannage.md).
 
 ## Crédits et licences
 
-Les scripts sont sous licence MIT. Les composants téléchargés gardent la leur : voir [CREDITS.md](CREDITS.md).
+Les scripts sont sous licence MIT, le correctif webcam sous BSD 3-Clause. Les composants téléchargés gardent la leur : voir [CREDITS.md](CREDITS.md).

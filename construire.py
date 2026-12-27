@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Construit le dossier EFI (OpenCore) du Huawei MateBook D15 Boh-WAQ9R pour macOS Tahoe 26.
 
-Aucun programme tiers n'est fourni dans ce depot : ce script telecharge chaque composant chez
-son auteur, verifie son empreinte, puis fabrique une identite de Mac propre a votre machine.
+Ce script telecharge chaque composant chez son auteur, verifie son empreinte, puis fabrique une identite de Mac propre a votre machine.
 Python 3.8 ou plus recent suffit, sans rien installer. Fonctionne sous Windows, Linux et macOS.
 """
 import argparse, hashlib, json, os, platform, plistlib, re, secrets, shutil, stat, subprocess, sys, time, urllib.request, uuid, zipfile
@@ -13,6 +12,7 @@ CACHE = ICI / "telechargements"
 GUID = "7C436110-AB2A-4BBB-A880-FE41995C9F82"
 WIFI = ["AMFIPass.kext", "LegacyWiFiCompat.kext", "IOSkywalkFamily.kext", "IO80211FamilyLegacy.kext", "AirPortRTW.kext"]
 BLUETOOTH = ["RealtekBluetoothFirmware.kext", "BlueToolFixup.kext"]
+WEBCAM = ["WebcamD15.kext"]
 
 
 def arret(message):
@@ -121,6 +121,7 @@ def main():
     a.add_argument("--logo", action="store_true", help="demarrer avec la pomme, sans les lignes de texte (a garder pour la fin)")
     a.add_argument("--sans-wifi", action="store_true", help="ne pas installer le Wi-Fi Realtek (macOS garde plus de protections)")
     a.add_argument("--bluetooth", action="store_true", help="ajouter le Bluetooth Realtek (ATTENTION : il effondre le debit du Wi-Fi interne)")
+    a.add_argument("--sans-webcam", action="store_true", help="ne pas installer le correctif de la webcam 13D3:56F9")
     a.add_argument("--coeurs", type=int, default=4, help="coeurs physiques du processeur (4 pour le Ryzen 5 3500U)")
     a.add_argument("--carte-usb", type=Path, help="UTBMap.kext fait sur VOTRE PC, si ce n'est pas un Boh-WAQ9R")
     a.add_argument("--serie", help="reutiliser un numero de serie deja verifie (avec --mlb)")
@@ -188,6 +189,10 @@ def main():
                 shutil.rmtree(dest / r)
     shutil.copytree(carte, oc / "Kexts" / "UTBMap.kext")
     shutil.copytree(ICI / "base" / "ACPI", oc / "ACPI")
+    if not o.sans_webcam:
+        shutil.copytree(ICI / "base" / "WebcamD15.kext", oc / "Kexts" / "WebcamD15.kext")
+        if sha((oc / "Kexts" / c["webcam"]["fichier"]).read_bytes()) != c["webcam"]["sha256"]:
+            arret("correctif webcam abime")
 
     if not o.sans_wifi:
         print("3/5  Correctif Wi-Fi pour AMD (interruption MSI)")
@@ -209,7 +214,7 @@ def main():
     g = conf["PlatformInfo"]["Generic"]
     g["SystemSerialNumber"], g["MLB"] = identite(outil(zoc, "macserial"), g["SystemProductName"], o.serie, o.mlb)
     g["SystemUUID"], g["ROM"] = str(uuid.uuid4()).upper(), rom
-    retires = (WIFI if o.sans_wifi else []) + ([] if o.bluetooth else BLUETOOTH)
+    retires = (WIFI if o.sans_wifi else []) + ([] if o.bluetooth else BLUETOOTH) + (WEBCAM if o.sans_webcam else [])
     conf["Kernel"]["Add"] = [k for k in conf["Kernel"]["Add"] if k["BundlePath"] not in retires]
     if o.sans_wifi:
         conf["Kernel"]["Block"] = [b for b in conf["Kernel"]["Block"] if b["Identifier"] != "com.apple.iokit.IOSkywalkFamily"]

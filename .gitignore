@@ -3,6 +3,7 @@ EFI/
 EFI-en-cours/
 EFI-*/
 telechargements/
+webcam/compilation/
 __pycache__/
 *.dmg
 *.pkg

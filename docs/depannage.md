@@ -10,6 +10,7 @@ Ce qui a bloqué pendant la mise au point, et la solution déjà intégrée.
 | Récupération Monterey qui plante | NootedRed chargé trop tôt | `MinKernel` 23.0.0 |
 | Pas de son | Le pilote ne prenait pas la carte | `SimpleHDA` seul avec `-shdavd`, sans AppleALC |
 | Wi-Fi chargé mais absent | Le pilote demande l'interruption classique, refusée ici | Correctif de 16 octets, voir plus bas |
+| Webcam détectée, mais sans image | Réponse UVC 1.5 plus longue que prévu par macOS | `WebcamD15`, voir plus bas |
 | App Store : compte réservé à une entreprise | Numéro de série d'un vrai Mac | Vérification demandée par `construire.py` |
 | App Store : « impossible de communiquer avec le serveur » | Pas d'interface `en0` | `reparer-en0.sh` et réglage `built-in` |
 
@@ -45,6 +46,29 @@ IOInterruptEventSource::interruptEventSource(this, handler, _pciDev, 1);
 ```
 
 `construire.py` l'applique au fichier publié par l'auteur, à condition que ce soit exactement la version 1.3.1.
+
+## Webcam détectée, mais sans image
+
+**D'abord, sortez-la :** elle est cachée sous la touche caméra, entre F6 et F7. Rentrée, elle ne donne qu'une image noire.
+
+Sans correctif, Photo Booth ne démarre pas la vidéo et le journal affiche :
+
+```
+babble error: 0 bytes transferred
+[Probe] GET_CUR Probe control failed
+```
+
+macOS demande les réglages vidéo sur 34 octets (UVC 1.1). La caméra `13D3:56F9` en renvoie 48 (UVC 1.5) : le contrôleur USB rejette la réponse. `WebcamD15` demande 48 octets, puis rend à macOS les 34 attendus. Il n'agit que sur cette caméra et sur ces requêtes.
+
+Pour voir s'il travaille, ouvrez Photo Booth, puis :
+
+```
+ioreg -r -c IOResources -d 1 -l -w0 | grep -o '"webcamd15[^,]* = [0-9]*'
+```
+
+`webcamd15-etat` doit valoir 1, et `corrigees` être égal à `vues`. Le boot-arg `-webcamoff` désactive le correctif.
+
+Le MateBook 14 a une caméra voisine (`13D3:56F8`) : il faudrait changer `kProduct` dans `webcam/WebcamD15.cpp` et recompiler avec `webcam/compiler.sh`. Ce n'est pas testé. Essayez toujours un nouveau kext **depuis la clé USB**, jamais directement sur le disque.
 
 ## Le Mac ne démarre plus
 

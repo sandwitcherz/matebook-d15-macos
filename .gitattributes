@@ -4,3 +4,4 @@
 *.py text eol=lf
 *.aml binary
 *.plist text eol=lf
+base/WebcamD15.kext/** -text

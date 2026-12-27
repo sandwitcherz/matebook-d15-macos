@@ -17,6 +17,8 @@
 4. **Fichiers ACPI :** ceux de `base/ACPI` ont été générés pour ce PC par [OpCore Simplify](https://github.com/lzhoang2801/OpCore-Simplify). Refaites-les avec lui sur le vôtre.
 5. **Position de la carte Wi-Fi :** le réglage `built-in` vise `PciRoot(0x1)/Pci(0x1,0x7)/Pci(0x0,0x0)`. Sous Windows, comparez avec « Chemins d'emplacement » dans les détails de la carte. Attention : macOS peut numéroter la racine `0x1` là où Windows affiche `PCIROOT(0)`.
 
+6. **Webcam :** le correctif ne vaut que pour `USB\VID_13D3&PID_56F9`. Avec une autre caméra, il ne fait rien : utilisez `--sans-webcam`.
+
 ## Le plus sûr
 
 Lancez OpCore Simplify sur le nouveau PC, puis comparez sa configuration à `base/config.modele.plist` et reprenez les points expliqués dans [depannage.md](depannage.md).

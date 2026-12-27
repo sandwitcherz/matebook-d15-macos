@@ -2,6 +2,7 @@
   "_note": "Chaque fichier est telecharge chez son auteur, puis compare a son empreinte SHA-256. Ce sont les versions testees ensemble : ne changez pas une ligne sans refaire les essais.",
   "opencore": {"url": "https://github.com/lzhoang2801/OpenCorePkg/releases/download/1.0.9/OpenCore-1.0.9-RELEASE.zip", "sha256": "941538d301d5b7d969018ed70722feb45370dc657fca0df71527e15513ec1262"},
   "ocbinarydata": {"commit": "c97da35bc2e0f3905c70a99c9e0ff22435cbf0a7", "pilotes": {"apfs_aligned.efi": "1663fa54103cf808b45fda3f0385626d1f1899a9ed8258d21a827db4426ed408", "HfsPlus.efi": "a55b5fff36578864ba6792c4c6369c71f6f35b61dd5a853ddf8583cd36c31d8f"}, "ressources": "36c997848c4c5f9dde5e4718397cb25422154f64256ae372be4a4514e6fb96b4"},
+  "webcam": {"fichier": "WebcamD15.kext/Contents/MacOS/WebcamD15", "sha256": "e148e8827fc4aea53e2c5546b0e9376dd961aa39cf00a1c7cf8bb0075bb38838"},
   "kexts": [
     {"nom": "Lilu", "url": "https://github.com/dortania/build-repo/releases/download/Lilu-05001c3/Lilu-1.7.3-RELEASE.zip", "sha256": "3fd1655c5664032f9b35ccceb8dd7dd4576b126bdbf2efa846b264ddbf014c19", "prendre": ["Lilu.kext"]},
     {"nom": "BrightnessKeys", "url": "https://github.com/dortania/build-repo/releases/download/BrightnessKeys-37bdf47/BrightnessKeys-1.0.4-RELEASE.zip", "sha256": "8fc2be5041801cc4fbf481153034b975ed18e02af312d6316531ee859f764126", "prendre": ["BrightnessKeys.kext"]},

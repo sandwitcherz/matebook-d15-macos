@@ -1,6 +1,6 @@
 # Crédits
 
-Ce dépôt ne redistribue pas ces logiciels : `construire.py` les télécharge aux adresses de `composants.json`. Chacun garde sa licence et ses conditions.
+Sauf le correctif webcam (voir plus bas), ce dépôt ne redistribue pas ces logiciels : `construire.py` les télécharge aux adresses de `composants.json`. Chacun garde sa licence et ses conditions.
 
 | Composant | Auteur |
 |---|---|
@@ -19,5 +19,6 @@ Ce dépôt ne redistribue pas ces logiciels : `construire.py` les télécharge a
 | UnPlugged | [corpnewt](https://github.com/corpnewt/UnPlugged) |
 
 - **NootedRed** est sous « Thou Shalt Not Profit License » : pas d'usage commercial. Ne vendez pas de PC préparés avec ce dépôt.
+- **WebcamD15** (dossier `webcam/`, BSD 3-Clause) reprend la méthode de [UVCProbeFix](https://github.com/danielnmaldonado/UVCProbeFix), © 2026 DNMTechLabs, et de son [adaptation à l'ov9734](https://github.com/52lsrj-crypto/UVCProbeFix-ov9734) par 52lsrj-crypto. Sa licence est dans `webcam/LICENSE-UVCProbeFix.txt`. Il est compilé avec le kit de développement de [Lilu](https://github.com/acidanthera/Lilu) (BSD 3-Clause) et [MacKernelSDK](https://github.com/acidanthera/MacKernelSDK).
 - macOS, `HfsPlus.efi`, `apfs`, IOSkywalkFamily et IO80211FamilyLegacy appartiennent à Apple.
 - La mise au point et les scripts ont été réalisés avec l'aide de Claude (Anthropic).

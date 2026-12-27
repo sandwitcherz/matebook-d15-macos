@@ -70,6 +70,19 @@ ioreg -r -c IOResources -d 1 -l -w0 | grep -o '"webcamd15[^,]* = [0-9]*'
 
 Le MateBook 14 a une caméra voisine (`13D3:56F8`) : il faudrait changer `kProduct` dans `webcam/WebcamD15.cpp` et recompiler avec `webcam/compiler.sh`. Ce n'est pas testé. Essayez toujours un nouveau kext **depuis la clé USB**, jamais directement sur le disque.
 
+## Vidéo sans accélération matérielle
+
+macOS annonce la création et la lecture H.264 et HEVC par la puce graphique, mais les deux sont refusées quand on les exige (VideoToolbox, macOS 26.7.5) :
+
+| Essai en 1080p | Résultat |
+|---|---|
+| Création H.264 ou HEVC par la puce | Refusée, code -12903 |
+| Lecture H.264 par la puce | Refusée, code -12913 |
+| Création H.264 par le processeur | 44 à 53 images/s |
+| Création HEVC par le processeur | Très lente, arrêtée après 9 s |
+
+La lecture HEVC par la puce n'a pas été testée. L'affichage, lui, est bien accéléré. En pratique : restez en 1080p si le PC ventile, et exportez en H.264 plutôt qu'en HEVC.
+
 ## Le Mac ne démarre plus
 
 1. Démarrez sur la clé (**F12**) et choisissez votre disque dans le menu OpenCore.

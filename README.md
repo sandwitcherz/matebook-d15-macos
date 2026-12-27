@@ -18,7 +18,7 @@ Tout ce qu'il faut pour refaire l'installation de macOS 26 sur ce portable AMD, 
 | Webcam | ov9734 (USB 13D3:56F9) | OK, avec le correctif de ce dépôt ([détails](docs/depannage.md#webcam-détectée-mais-sans-image)). Elle est **sous la touche caméra**, entre F6 et F7 |
 | Batterie | | Reconnue |
 | App Store | | OK |
-| Compression vidéo matérielle | | Non : les logiciels utilisent le processeur |
+| Vidéo par la puce graphique (création et lecture) | | Non : le processeur s'en charge ([détails](docs/depannage.md#vidéo-sans-accélération-matérielle)) |
 | iMessage | | Non fonctionnel lors des essais (refus d'Apple, code 6009) |
 | Mise en veille | | OK |
 | Lecteur d'empreintes | Goodix | Non, aucun pilote connu |
